@@ -2,25 +2,25 @@ hi clear
 if exists('syntax_on')
 	syntax reset
 endif
-let g:colors_name="tokyo-night"
+let g:colors_name='tokyo-night'
 
 " GUI colors
-let s:g_aqua="#73daca"
-let s:g_blue="#7aa2f7"
-let s:g_bubblegum="#f7768e"
-let s:g_clay="#e0af68"
-let s:g_gray="#2a2f45"
-let s:g_icy="#b4f9f8"
-let s:g_periwinkle="#a9b1d6"
-let s:g_shadow="#1a1b26"
-let s:g_sky="#7dcfff"
-let s:g_space="#1e202e"
-let s:g_surge="#2ac3de"
-let s:g_tangerine="#ff9e64"
-let s:g_twilight="#565f89"
-let s:g_white="#c0caf5"
-let s:g_willow="#9ece6a"
-let s:g_wisteria="#bb9af7"
+let s:g_aqua='#73daca'
+let s:g_blue='#7aa2f7'
+let s:g_bubblegum='#f7768e'
+let s:g_clay='#e0af68'
+let s:g_gray='#2a2f45'
+let s:g_icy='#b4f9f8'
+let s:g_periwinkle='#a9b1d6'
+let s:g_shadow='#1a1b26'
+let s:g_sky='#7dcfff'
+let s:g_space='#1e202e'
+let s:g_surge='#2ac3de'
+let s:g_tangerine='#ff9e64'
+let s:g_twilight='#565f89'
+let s:g_white='#c0caf5'
+let s:g_willow='#9ece6a'
+let s:g_wisteria='#bb9af7'
 
 " term256 colors
 let s:t_aqua=116
@@ -39,6 +39,26 @@ let s:t_twilight=60
 let s:t_white=189
 let s:t_willow=150
 let s:t_wisteria=183
+
+" 16-color fallback
+if &t_Co<256
+	let s:t_aqua=6
+	let s:t_blue=4
+	let s:t_bubblegum=9
+	let s:t_clay=11
+	let s:t_gray=8
+	let s:t_icy=14
+	let s:t_periwinkle=13
+	let s:t_shadow=0
+	let s:t_sky=11
+	let s:t_space=8
+	let s:t_surge=4
+	let s:t_tangerine=3
+	let s:t_twilight=7
+	let s:t_white=15
+	let s:t_willow=10
+	let s:t_wisteria=5
+endif
 
 " This theme has both 'dark' and 'storm' styles
 let s:style=get(g:,'tokyo_style','night')
@@ -168,3 +188,9 @@ hi! link gitcommitSummary TokyoBlue
 hi! link GitGutterAdd TokyoWillow
 hi! link GitGutterChange TokyoTangerine
 hi! link GitGutterDelete TokyoBubblegum
+
+" Automatic reloading
+augroup TokyoReload
+	autocmd!
+	autocmd OptionSet t_Co if exists('g:colors_name') && g:colors_name=='tokyo-night' | source <sfile> | endif
+augroup END
