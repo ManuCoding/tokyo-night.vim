@@ -9,7 +9,6 @@ let s:g_aqua="#73daca"
 let s:g_blue="#7aa2f7"
 let s:g_bubblegum="#f7768e"
 let s:g_clay="#e0af68"
-let s:g_comment="#565f89"
 let s:g_faded="#1e202e"
 let s:g_icy="#b4f9f8"
 let s:g_periwinkle="#a9b1d6"
@@ -18,7 +17,7 @@ let s:g_sky="#7dcfff"
 let s:g_space="#24283b"
 let s:g_surge="#2ac3de"
 let s:g_tangerine="#ff9e64"
-let s:g_twilight="#414868"
+let s:g_twilight="#565f89"
 let s:g_white="#c0caf5"
 let s:g_willow="#9ece6a"
 let s:g_wisteria="#bb9af7"
@@ -28,7 +27,6 @@ let s:t_aqua=116
 let s:t_blue=111
 let s:t_bubblegum=211
 let s:t_clay=180
-let s:t_comment=103
 let s:t_faded=236
 let s:t_icy=159
 let s:t_periwinkle=146
@@ -67,7 +65,6 @@ exec 'hi TokyoAqua ctermfg='.s:t_aqua.' guifg='.s:g_aqua
 exec 'hi TokyoBlue ctermfg='.s:t_blue.' guifg='.s:g_blue
 exec 'hi TokyoBubblegum ctermfg='.s:t_bubblegum.' guifg='.s:g_bubblegum
 exec 'hi TokyoClay ctermfg='.s:t_clay.' guifg='.s:g_clay
-exec 'hi TokyoComment ctermfg='.s:t_comment.' guifg='.s:g_comment
 exec 'hi TokyoIcy ctermfg='.s:t_icy.' guifg='.s:g_icy
 exec 'hi TokyoPeriwinkle ctermfg='.s:t_periwinkle.' guifg='.s:g_periwinkle
 exec 'hi TokyoShadow ctermfg='.s:t_shadow.' guifg='.s:g_shadow
@@ -121,8 +118,8 @@ else
 endif
 
 hi! link Directory  TokyoSky
-hi! link Ignore     TokyoComment
-hi! link LineNr     TokyoComment
+hi! link Ignore     TokyoTwilight
+hi! link LineNr     TokyoTwilight
 hi! link ModeMsg    TokyoPeriwinkle
 hi! link MoreMsg    TokyoPeriwinkle
 hi! link NonText    TokyoPeriwinkle
@@ -130,7 +127,7 @@ hi! link Pmenu      CursorLine
 hi! link PmenuSel   TokyoBlue
 hi! link Question   TokyoClay
 hi! link SignColumn Normal
-hi! link SpecialKey TokyoTwilight
+hi! link SpecialKey Comment
 hi! link Title      TokyoPeriwinkle
 hi! link WarningMsg TokyoTangerine
 hi! link WildMenu   TokyoSky
@@ -139,7 +136,7 @@ hi! link WildMenu   TokyoSky
 hi! link Added TokyoAqua
 hi! link Boolean TokyoTangerine
 hi! link Changed TokyoAqua
-hi! link Comment TokyoComment
+hi! link Comment TokyoTwilight
 hi! link Character TokyoWillow
 hi! link Conditional TokyoWisteria
 hi! link Constant TokyoTangerine
