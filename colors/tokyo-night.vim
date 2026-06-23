@@ -9,12 +9,12 @@ let s:g_aqua="#73daca"
 let s:g_blue="#7aa2f7"
 let s:g_bubblegum="#f7768e"
 let s:g_clay="#e0af68"
-let s:g_faded="#1e202e"
+let s:g_gray="#2a2f45"
 let s:g_icy="#b4f9f8"
 let s:g_periwinkle="#a9b1d6"
 let s:g_shadow="#1a1b26"
 let s:g_sky="#7dcfff"
-let s:g_space="#24283b"
+let s:g_space="#1e202e"
 let s:g_surge="#2ac3de"
 let s:g_tangerine="#ff9e64"
 let s:g_twilight="#565f89"
@@ -27,7 +27,7 @@ let s:t_aqua=116
 let s:t_blue=111
 let s:t_bubblegum=211
 let s:t_clay=180
-let s:t_faded=236
+let s:t_gray=236
 let s:t_icy=159
 let s:t_periwinkle=146
 let s:t_shadow=234
@@ -42,17 +42,13 @@ let s:t_wisteria=183
 
 " This theme has both 'dark' and 'storm' styles
 let s:style=get(g:,'tokyo_style','night')
-" FIXME balance out background colors
 if s:style=='storm'
 	let s:g_background=s:g_space
 	let s:t_background=s:t_space
-	" FIXME get these colors from variables
-	let s:g_faded="#292e42"
-	let s:t_faded=237
-	let s:g_visual="#2a2f45"
-	let s:t_visual=238
-elseif s:style=='light'
-	"
+	let s:g_visual=s:g_gray
+	let s:t_visual=s:t_gray
+" TODO light variant
+"elseif s:style=='light'
 else
 	let s:g_background=s:g_shadow
 	let s:t_background=s:t_shadow
@@ -65,6 +61,7 @@ exec 'hi TokyoAqua ctermfg='.s:t_aqua.' guifg='.s:g_aqua
 exec 'hi TokyoBlue ctermfg='.s:t_blue.' guifg='.s:g_blue
 exec 'hi TokyoBubblegum ctermfg='.s:t_bubblegum.' guifg='.s:g_bubblegum
 exec 'hi TokyoClay ctermfg='.s:t_clay.' guifg='.s:g_clay
+exec 'hi TokyoGray ctermfg='.s:t_gray.' guifg='.s:g_gray
 exec 'hi TokyoIcy ctermfg='.s:t_icy.' guifg='.s:g_icy
 exec 'hi TokyoPeriwinkle ctermfg='.s:t_periwinkle.' guifg='.s:g_periwinkle
 exec 'hi TokyoShadow ctermfg='.s:t_shadow.' guifg='.s:g_shadow
@@ -80,15 +77,15 @@ exec 'hi TokyoWisteria ctermfg='.s:t_wisteria.' guifg='.s:g_wisteria
 exec 'hi ColorColumn cterm=NONE ctermfg='.s:t_background.' guifg='.s:g_background.' ctermbg='.s:t_periwinkle.' guibg='.s:g_periwinkle
 exec 'hi Conceal cterm=NONE ctermfg='.s:t_white.' guifg='.s:g_white.' ctermbg='.s:t_twilight.' guibg='.s:g_twilight
 exec 'hi CursorColumn cterm=NONE ctermfg='.s:t_white.' guifg='.s:g_white.' ctermbg='.s:t_twilight.' guibg='.s:g_twilight
-exec 'hi CursorLine cterm=NONE ctermbg='.s:t_faded.' guibg='.s:g_faded
-exec 'hi CursorLineNr cterm=NONE ctermfg='.s:t_white.' guifg='.s:g_white.' ctermbg='.s:t_faded.' guibg='.s:g_faded
+exec 'hi CursorLine cterm=NONE ctermbg='.s:t_visual.' guibg='.s:g_visual
+exec 'hi CursorLineNr cterm=NONE ctermfg='.s:t_white.' guifg='.s:g_white.' ctermbg='.s:t_visual.' guibg='.s:g_visual
 exec 'hi DiffAdd ctermbg='.s:t_background.' guibg='.s:g_background
 exec 'hi DiffChange ctermbg='.s:t_background.' guibg='.s:g_background
 exec 'hi DiffDelete ctermfg='.s:t_bubblegum.' guifg='.s:g_bubblegum.' ctermbg='.s:t_background.' guibg='.s:g_background
 exec 'hi DiffText cterm=bold ctermbg='.s:t_twilight.' guibg='.s:g_twilight
 exec 'hi ErrorMsg cterm=NONE ctermfg='.s:t_background.' guifg='.s:g_background.' ctermbg='.s:t_bubblegum.' guibg='.s:g_bubblegum
 exec 'hi FoldColumn cterm=NONE ctermfg='.s:t_white.' guifg='.s:g_white.' ctermbg='.s:t_twilight.' guibg='.s:g_twilight
-exec 'hi Folded cterm=NONE ctermfg='.s:t_white.' guifg='.s:g_white.' ctermbg='.s:t_twilight.' guibg='.s:g_twilight
+exec 'hi Folded cterm=NONE ctermfg='.s:t_white.' guifg='.s:g_white.' ctermbg='.s:t_visual.' guibg='.s:g_visual
 exec 'hi MatchParen cterm=underline ctermbg='.s:t_background.' guibg='.s:g_background
 exec 'hi PmenuSbar cterm=NONE ctermfg='.s:t_background.' guifg='.s:g_background.' ctermbg='.s:t_twilight.' guibg='.s:g_twilight
 exec 'hi PmenuThumb cterm=NONE ctermfg='.s:t_background.' guifg='.s:g_background.' ctermbg='.s:t_periwinkle.' guibg='.s:g_periwinkle
