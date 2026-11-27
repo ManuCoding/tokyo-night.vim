@@ -99,10 +99,10 @@ exec 'hi Conceal cterm=NONE ctermfg='.s:t_white.' guifg='.s:g_white.' ctermbg='.
 exec 'hi CursorColumn cterm=NONE ctermfg='.s:t_white.' guifg='.s:g_white.' ctermbg='.s:t_twilight.' guibg='.s:g_twilight
 exec 'hi CursorLine cterm=NONE ctermbg='.s:t_visual.' guibg='.s:g_visual
 exec 'hi CursorLineNr cterm=NONE ctermfg='.s:t_white.' guifg='.s:g_white.' ctermbg='.s:t_visual.' guibg='.s:g_visual
-exec 'hi DiffAdd ctermbg='.s:t_background.' guibg='.s:g_background
-exec 'hi DiffChange ctermbg='.s:t_background.' guibg='.s:g_background
+exec 'hi DiffAdd ctermfg=NONE guifg=NONE ctermbg='.s:t_background.' guibg='.s:g_background
+exec 'hi DiffChange cterm=NONE ctermfg=NONE ctermbg='.s:t_background.' guibg='.s:g_background
 exec 'hi DiffDelete ctermfg='.s:t_bubblegum.' guifg='.s:g_bubblegum.' ctermbg='.s:t_background.' guibg='.s:g_background
-exec 'hi DiffText cterm=bold ctermbg='.s:t_twilight.' guibg='.s:g_twilight
+exec 'hi DiffText ctermfg=NONE guifg=NONE cterm=bold ctermbg='.s:t_twilight.' guibg='.s:g_twilight
 exec 'hi ErrorMsg cterm=NONE ctermfg='.s:t_background.' guifg='.s:g_background.' ctermbg='.s:t_bubblegum.' guibg='.s:g_bubblegum
 exec 'hi FoldColumn cterm=NONE ctermfg='.s:t_white.' guifg='.s:g_white.' ctermbg='.s:t_twilight.' guibg='.s:g_twilight
 exec 'hi Folded cterm=NONE ctermfg='.s:t_white.' guifg='.s:g_white.' ctermbg='.s:t_visual.' guibg='.s:g_visual
